@@ -18,3 +18,10 @@ export function obterMensagemErro(erro: unknown): string {
 
   return 'Não foi possível realizar a operação.';
 }
+
+export function formatarPreco(valor: number | string): string {
+  return Number(valor).toLocaleString('pt-BR', {
+    style: 'currency',
+    currency: 'BRL',
+  });
+}

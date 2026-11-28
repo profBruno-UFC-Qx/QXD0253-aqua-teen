@@ -1,4 +1,4 @@
-import { API_URL, apiRequest } from './api.js';
+import { apiRequest, urlMidia } from './api.js';
 import { criarCardProduto } from './card-produto.js';
 import type { BancaPublica, Produto } from './types.js';
 import { obterElemento, obterMensagemErro } from './util.js';
@@ -31,7 +31,7 @@ async function carregarBarraca(): Promise<void> {
 
     const foto = obterElemento<HTMLImageElement>('#foto-feirante');
     if (banca.foto) {
-      foto.src = new URL(banca.foto.url, API_URL.replace('/api', '')).href;
+      foto.src = urlMidia(banca.foto.url);
       foto.alt = banca.foto.alternativeText || `Banca ${banca.nome_da_barraca}`;
       foto.classList.remove('foto-banca--logo');
     } else {

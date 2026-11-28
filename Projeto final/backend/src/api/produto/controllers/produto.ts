@@ -4,9 +4,9 @@ import type {
   CorpoProduto,
   FeiranteBanco,
   ProdutoBanco,
-  ProdutoPublico,
   UsuarioAutenticado,
 } from '../../../types/api.js';
+import { formatarProdutoPublico } from '../services/produto.js';
 
 async function obterFeirante(ctx: Context): Promise<FeiranteBanco | null> {
   const usuario = (ctx.state as { user?: UsuarioAutenticado }).user;
@@ -47,10 +47,6 @@ async function obterFeirante(ctx: Context): Promise<FeiranteBanco | null> {
 }
 
 const produtoController = {
-  async obterFeirante(ctx: Context): Promise<FeiranteBanco | null> {
-    return obterFeirante(ctx);
-  },
-
   async create(ctx: Context): Promise<void> {
     const feirante = await obterFeirante(ctx);
 
@@ -163,28 +159,7 @@ const produtoController = {
         },
       });
 
-    const catalogo: ProdutoPublico[] = produtos.map((produto) => ({
-      documentId: produto.documentId,
-      nome: produto.nome,
-      descricao: produto.descricao,
-      preco: produto.preco,
-      disponivel: produto.disponivel,
-      imagem: produto.imagem
-        ? {
-            url: produto.imagem.url,
-            alternativeText: produto.imagem.alternativeText,
-          }
-        : null,
-      feirante: produto.feirante
-        ? {
-          documentId: produto.feirante.documentId,
-            nome_da_barraca: produto.feirante.nome_da_barraca,
-            whatsapp: produto.feirante.whatsapp,
-          }
-        : null,
-    }));
-
-    ctx.body = catalogo;
+    ctx.body = produtos.map(formatarProdutoPublico);
   },
 } satisfies Core.Controller;
 

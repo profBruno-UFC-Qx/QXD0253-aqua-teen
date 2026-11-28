@@ -1,33 +1,22 @@
 import type { OpcoesRequisicao, RespostaErroApi } from './types.js';
 
-export const API_URL = 'http://localhost:1337/api';
+const API_URL = 'http://localhost:1337/api';
 
-const rotasPublicas: string[] = ['/auth/local', '/cadastro', '/catalogo-feirantes'];
+const rotasPublicas = ['/auth/local', '/cadastro', '/catalogo-feirantes', '/catalogo-produtos'];
 
-function eObjeto(valor: unknown): valor is Record<string, unknown> {
-  return typeof valor === 'object' && valor !== null;
+export function urlMidia(caminho: string): string {
+  return new URL(caminho, API_URL).href;
 }
 
 function obterMensagemResposta(dados: unknown): string {
   const mensagemPadrao = 'Não foi possível realizar a operação.';
 
-  if (!eObjeto(dados)) {
+  if (typeof dados !== 'object' || dados === null) {
     return mensagemPadrao;
   }
 
   const resposta = dados as RespostaErroApi;
-  const mensagemErro = resposta.error?.message;
-  const mensagemApi = resposta.message;
-
-  if (mensagemErro) {
-    return mensagemErro;
-  }
-
-  if (mensagemApi) {
-    return mensagemApi;
-  }
-
-  return mensagemPadrao;
+  return resposta.error?.message || resposta.message || mensagemPadrao;
 }
 
 export async function apiRequest<T>(
@@ -36,10 +25,10 @@ export async function apiRequest<T>(
 ): Promise<T> {
   const token = sessionStorage.getItem('jwt');
 
-  const headers: Record<string, string> = {
-    ...(options.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }),
-    ...options.headers,
-  };
+  const headers: Record<string, string> = { ...options.headers };
+  if (options.body && !(options.body instanceof FormData)) {
+    headers['Content-Type'] ??= 'application/json';
+  }
 
   const rotaPublica = rotasPublicas.includes(endpoint) || endpoint.startsWith('/catalogo-feirantes/');
   if (token && !rotaPublica) {
@@ -62,24 +51,13 @@ export async function apiRequest<T>(
 }
 
 export async function uploadImagem(arquivo: File): Promise<number> {
-    const token = sessionStorage.getItem('jwt');
+  const formulario = new FormData();
+  formulario.append('files', arquivo);
 
-    const formulario = new FormData();
-    formulario.append('files', arquivo);
-
-    const response = await fetch(`${API_URL}/upload`, {
-        method: 'POST',
-        headers: {
-            Authorization: `Bearer ${token}`,
-        },
-        body: formulario,
-    });
-
-    if (!response.ok) {
-        throw new Error('Erro ao enviar imagem.');
-    }
-
-    const arquivos = await response.json();
-
-    return arquivos[0].id;
+  const arquivos = await apiRequest<{ id: number }[]>('/upload', {
+    method: 'POST',
+    body: formulario,
+  });
+  if (!arquivos[0]) throw new Error('Erro ao enviar imagem.');
+  return arquivos[0].id;
 }

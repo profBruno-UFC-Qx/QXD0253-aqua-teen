@@ -1,5 +1,6 @@
 import { factories } from '@strapi/strapi';
-import type { ProdutoBanco, ProdutoPublico } from '../../../types/api.js';
+import type { ProdutoBanco } from '../../../types/api.js';
+import { formatarProdutoPublico } from '../../produto/services/produto.js';
 
 interface Midia {
   url: string;
@@ -60,21 +61,12 @@ export default factories.createCoreController('api::feirante.feirante', ({ strap
       orderBy: { createdAt: 'desc' },
     });
 
-    const catalogo: ProdutoPublico[] = produtos.map((produto) => ({
-      documentId: produto.documentId,
-      nome: produto.nome,
-      descricao: produto.descricao,
-      preco: produto.preco,
-      disponivel: produto.disponivel,
-      imagem: produto.imagem
-        ? { url: produto.imagem.url, alternativeText: produto.imagem.alternativeText }
-        : null,
-      feirante: {
-        documentId: banca.documentId,
-        nome_da_barraca: banca.nome_da_barraca || 'Banca da feira',
-        whatsapp: banca.whatsapp,
-      },
-    }));
+    const feirante = {
+      documentId: banca.documentId,
+      nome_da_barraca: banca.nome_da_barraca || 'Banca da feira',
+      whatsapp: banca.whatsapp,
+    };
+    const catalogo = produtos.map((produto) => formatarProdutoPublico({ ...produto, feirante }));
 
     ctx.body = { ...dadosPublicos(banca), produtos: catalogo };
   },

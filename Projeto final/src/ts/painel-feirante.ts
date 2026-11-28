@@ -1,7 +1,7 @@
 import { apiRequest, uploadImagem } from './api.js';
 import { obterMinhaConta } from './auth.js';
 import type { Produto } from './types.js';
-import { obterElemento, obterMensagemErro } from './util.js';
+import { formatarPreco, obterElemento, obterMensagemErro } from './util.js';
 
 
 const mensagem = obterElemento<HTMLElement>('#mensagem-painel');
@@ -14,13 +14,6 @@ const totalProdutos = obterElemento<HTMLElement>('#total-produtos');
 const botaoCadastrar = obterElemento<HTMLButtonElement>(
   '#botao-cadastrar-produto'
 );
-
-const formatarPreco = (preco: Produto['preco']): string => {
-  return Number(preco).toLocaleString('pt-BR', {
-    style: 'currency',
-    currency: 'BRL',
-  });
-};
 
 function exibirProdutos(produtos: Produto[]): void {
   listaProdutos.replaceChildren();
@@ -127,25 +120,13 @@ formularioProduto.addEventListener('submit', async (event: SubmitEvent) => {
       '#produto-imagem'
     )?.files?.[0];
 
-    if (arquivo) {
-      const imagemId = await uploadImagem(arquivo);
-
-      await apiRequest('/produtos', {
-        method: 'POST',
-        body: JSON.stringify({
-          ...dados,
-          imagem: imagemId,
-        }),
-      });
-    } else {
-      await apiRequest('/produtos', {
-        method: 'POST',
-        body: JSON.stringify(dados),
-      });
-    }
+    const imagem = arquivo ? await uploadImagem(arquivo) : undefined;
+    await apiRequest('/produtos', {
+      method: 'POST',
+      body: JSON.stringify({ ...dados, imagem }),
+    });
 
     formularioProduto.reset();
-    obterElemento<HTMLInputElement>('#produto-disponivel').checked = true;
 
     mensagemProduto.textContent = 'Produto cadastrado com sucesso!';
 

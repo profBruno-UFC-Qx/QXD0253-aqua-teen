@@ -1,6 +1,5 @@
 import type { Core } from '@strapi/strapi';
 
-
 interface Papel {
   name: string;
   description: string;
@@ -35,22 +34,18 @@ const PERMISSOES_AUTENTICADO: string[] = [
   'api::perfil.perfil.find',
   'api::perfil.perfil.update',
   'api::pedido.pedido.find',
+  'api::pedido.pedido.create',
+  'api::pedido.pedido.updateStatus',
 ];
 
 const PERMISSOES_POR_PAPEL: Record<string, string[]> = {
-  Consumidor: [
-    ...PERMISSOES_AUTENTICADO,
-    'api::pedido.pedido.create',
-    'api::pedido.pedido.updateStatus',
-  ],
+  Consumidor: PERMISSOES_AUTENTICADO,
   Feirante: [
     ...PERMISSOES_AUTENTICADO,
     'api::perfil.perfil.removerFoto',
     'api::produto.produto.create',
     'api::produto.produto.find',
     'api::produto.produto.delete',
-    'api::pedido.pedido.updateStatus',
-    'api::pedido.pedido.create',
     'plugin::upload.content-api.upload',
   ],
 };

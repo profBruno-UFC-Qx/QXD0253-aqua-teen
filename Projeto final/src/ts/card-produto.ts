@@ -1,13 +1,7 @@
-import { API_URL } from './api.js';
+import { urlMidia } from './api.js';
 import { adicionarAoCarrinho } from './carrinho.js';
 import type { Produto } from './types.js';
-
-function formatarPreco(preco: Produto['preco']): string {
-  return Number(preco).toLocaleString('pt-BR', {
-    style: 'currency',
-    currency: 'BRL',
-  });
-}
+import { formatarPreco } from './util.js';
 
 export function criarCardProduto(produto: Produto): HTMLElement {
   const card = document.createElement('article');
@@ -15,9 +9,7 @@ export function criarCardProduto(produto: Produto): HTMLElement {
   if (produto.imagem?.url) {
     const imagem = document.createElement('img');
 
-    imagem.src = produto.imagem.url.startsWith('http')
-      ? produto.imagem.url
-      : `${API_URL.replace('/api', '')}${produto.imagem.url}`;
+    imagem.src = urlMidia(produto.imagem.url);
 
     imagem.alt = produto.imagem.alternativeText || produto.nome;
     imagem.className = 'produto-imagem';

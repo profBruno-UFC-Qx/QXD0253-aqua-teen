@@ -1,4 +1,4 @@
-import { API_URL, apiRequest } from './api.js';
+import { apiRequest, urlMidia } from './api.js';
 import { obterElemento, obterMensagemErro } from './util.js';
 
 interface ContaPerfil {
@@ -28,7 +28,7 @@ function mostrarFoto(foto: ContaPerfil['perfil']['foto']): void {
   const imagem = obterElemento<HTMLImageElement>('#foto-atual');
   imagem.hidden = !foto;
   removerFoto.hidden = !foto;
-  if (foto) imagem.src = new URL(foto.url, API_URL.replace('/api', '')).href;
+  if (foto) imagem.src = urlMidia(foto.url);
   else imagem.removeAttribute('src');
 }
 
@@ -41,7 +41,6 @@ function preencher(conta: ContaPerfil): void {
   obterElemento<HTMLElement>('#campo-barraca').hidden = tipo !== 'feirante';
   telefone.value = String(conta.perfil.whatsapp || '');
   complemento.value = conta.perfil.descricao || conta.perfil.endereco || '';
-  obterElemento<HTMLLabelElement>('#label-nome').textContent = 'Nome completo';
   obterElemento<HTMLLabelElement>('#label-complemento').textContent =
     tipo === 'feirante' ? 'Descrição da barraca' : 'Endereço';
   complemento.rows = tipo === 'feirante' ? 8 : 4;

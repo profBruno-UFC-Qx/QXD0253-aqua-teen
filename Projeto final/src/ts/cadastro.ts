@@ -5,47 +5,16 @@ import { normalizarWhatsApp, validarCadastro } from './validacao-cadastro.js';
 
 const formulario = obterElemento<HTMLFormElement>('#cadastro-form');
 const tipoConta = obterElemento<HTMLSelectElement>('#conta_tipo');
-const camposPerfil = obterElemento<HTMLElement>('#campos-perfil');
+const camposConsumidor = obterElemento<HTMLFieldSetElement>('#campos-consumidor');
+const camposFeirante = obterElemento<HTMLFieldSetElement>('#campos-feirante');
 const mensagem = obterElemento<HTMLElement>('#mensagem');
 
 function atualizarCampos(): void {
-  if (tipoConta.value === 'feirante') {
-    camposPerfil.innerHTML = `
-            <label class="form-label fw-semibold" for="whatsapp">
-                WhatsApp
-            </label>
-            <input class="form-control mb-1" type="tel" inputmode="tel"
-                id="whatsapp" autocomplete="tel" aria-describedby="ajuda-whatsapp" required>
-            <p id="ajuda-whatsapp" class="form-text mb-3">Informe o DDD. Pode usar espaços, parênteses e traços: (85) 99999-9999.</p>
-
-            <label class="form-label fw-semibold" for="nome_da_barraca">
-                Nome da barraca
-            </label>
-            <input class="form-control mb-3" type="text"
-                id="nome_da_barraca" required>
-
-            <label class="form-label fw-semibold" for="descricao">
-                Descrição da barraca (opcional)
-            </label>
-            <textarea class="form-control mb-3"
-                id="descricao"></textarea>
-        `;
-  } else {
-    camposPerfil.innerHTML = `
-            <label class="form-label fw-semibold" for="whatsapp">
-                WhatsApp
-            </label>
-            <input class="form-control mb-1" type="tel" inputmode="tel"
-                id="whatsapp" autocomplete="tel" aria-describedby="ajuda-whatsapp" required>
-            <p id="ajuda-whatsapp" class="form-text mb-3">Informe o DDD. Pode usar espaços, parênteses e traços: (85) 99999-9999.</p>
-
-            <label class="form-label fw-semibold" for="endereco">
-                Endereço
-            </label>
-            <textarea class="form-control mb-3"
-                id="endereco" required></textarea>
-        `;
-  }
+  const feirante = tipoConta.value === 'feirante';
+  camposFeirante.hidden = !feirante;
+  camposFeirante.disabled = !feirante;
+  camposConsumidor.hidden = feirante;
+  camposConsumidor.disabled = feirante;
 }
 
 tipoConta.addEventListener('change', atualizarCampos);

@@ -1,4 +1,4 @@
-import { API_URL, apiRequest } from './api.js';
+import { apiRequest, urlMidia } from './api.js';
 import type { BancaPublica } from './types.js';
 import { obterElemento, obterMensagemErro } from './util.js';
 
@@ -20,7 +20,7 @@ async function carregarFeirantes(): Promise<void> {
       foto.className = 'card-img-top foto-banca';
       foto.loading = 'lazy';
       if (banca.foto) {
-        foto.src = new URL(banca.foto.url, API_URL.replace('/api', '')).href;
+        foto.src = urlMidia(banca.foto.url);
         foto.alt = banca.foto.alternativeText || `Banca ${banca.nome_da_barraca}`;
       } else {
         foto.src = '../img/logotipo.jpg';

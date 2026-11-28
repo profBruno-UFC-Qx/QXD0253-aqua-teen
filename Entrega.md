@@ -9,31 +9,25 @@ Professor, aqui é o Lucas e o senhor lembra que eu tive dificuldades para fazer
 
 Execute os comandos a partir da raiz do repositório.
 
-1. Instalar dependências.
+1. Instalar dependências -->
 
-   ```bash
-   npm run setup
-   ```
+   **npm run setup**
 
-2. (trecho gerado com IA) Na pasta `Projeto final/backend`, copie o conteúdo de `.env.example` para um arquivo chamado `.env`. Use `HOST=127.0.0.1` e `PORT=1337`. Substitua os valores de exemplo das chaves e dos segredos por valores aleatórios locais. Para gerar cada valor, use o comando abaixo. Em `APP_KEYS`, coloque dois valores separados por vírgula.
+2. (trecho gerado com IA) Na pasta `Projeto final/backend`, copie o conteúdo de `.env.example` para um arquivo chamado `.env`. Use `HOST=127.0.0.1` e `PORT=1337`. Substitua os valores de exemplo das chaves e dos segredos por valores aleatórios locais. Para gerar cada valor, use o comando abaixo. Em `APP_KEYS`, coloque dois valores separados por vírgula -->
 
-   ```bash
-   node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
-   ```
+   
+   **node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"**
 
 3. O Banco está em `Projeto final/backend/.tmp/data.db`
 
-4. Inicie o backend em um terminal.
+4. Inicie o backend em um terminal --> 
 
-   ```bash
-   npm run dev:backend
-   ```
-
-5. Em outro terminal, inicie o frontend. O comando compila o TypeScript antes de servir as páginas.
-
-   ```bash
-   npm run dev:frontend
-   ```
+   **npm run dev:backend**
+   
+5. Em outro terminal, inicie o frontend. O comando compila o TypeScript antes de servir as páginas -->
+   
+   **npm run dev:frontend**
+   
 
 ## Acesso para teste
 

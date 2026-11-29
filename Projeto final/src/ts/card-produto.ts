@@ -1,7 +1,19 @@
 import { urlMidia } from './api.js';
 import { adicionarAoCarrinho } from './carrinho.js';
 import type { Produto } from './types.js';
-import { formatarPreco } from './util.js';
+import { formatarPreco, normalizarTexto } from './util.js';
+
+export function filtrarProdutos(produtos: Produto[], termo: string): Produto[] {
+  const busca = normalizarTexto(termo);
+  if (!busca) return produtos;
+
+  return produtos.filter((produto) => {
+    const nome = normalizarTexto(produto.nome);
+    const descricao = normalizarTexto(produto.descricao || '');
+    const banca = normalizarTexto(produto.feirante?.nome_da_barraca || '');
+    return nome.includes(busca) || descricao.includes(busca) || banca.includes(busca);
+  });
+}
 
 export function criarCardProduto(produto: Produto): HTMLElement {
   const card = document.createElement('article');

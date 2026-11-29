@@ -52,3 +52,9 @@ Utilizamos o ChatGPT Astra 6.1 e Gemini Flash 3.8 para tirar dúvidas, obter exe
 - **Configurar as permissões em computadores diferentes.** O cadastro falhava quando o banco local ainda não tinha os papéis de consumidor e feirante. Passamos a configurar esses papéis e suas permissões na inicialização do Strapi.
 - **Sincronizar o TypeScript com o código executado no navegador.** Uma versão antiga do JavaScript fazia o botão de pedido abrir a página sem colocar o produto no carrinho. Incluímos a compilação na inicialização do frontend.
 - **Separar compras de vendas para os feirantes.** Foi preciso permitir que a mesma conta comprasse de outras bancas e gerenciasse os pedidos recebidos pela própria barraca. A página de pedidos passou a mostrar essas operações em áreas distintas, com as permissões correspondentes no backend.
+
+## Tecnologias e bibliotecas utilizadas
+
+- **Backend:** Node.js, Strapi 5, TypeScript, plugin Users & Permissions (autenticação, papéis e permissões), plugin Upload (imagens) e SQLite.
+- **Frontend:** HTML5, CSS3/SCSS (Sass), TypeScript, Bootstrap 5 e JavaScript (ES Modules).
+- **Ferramentas:** npm scripts, `tsc` (compilador TypeScript) e `sass` (compilação de SCSS para CSS).

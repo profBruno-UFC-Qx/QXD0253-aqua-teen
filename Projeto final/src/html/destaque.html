@@ -77,6 +77,11 @@
         <section class="produtos">
             <h2 class="titulo-secao h2">Produtos disponíveis</h2>
 
+            <div class="busca-produtos" role="search">
+                <label class="visually-hidden" for="busca-produtos">Buscar produtos</label>
+                <input type="search" id="busca-produtos" class="form-control" placeholder="Buscar por produto ou banca..." autocomplete="off">
+            </div>
+
             <p id="mensagem-produtos" class="texto" role="status" aria-live="polite">Carregando produtos da feira...</p>
             <div class="produtos-grid" id="lista-produtos"></div>
         </section>

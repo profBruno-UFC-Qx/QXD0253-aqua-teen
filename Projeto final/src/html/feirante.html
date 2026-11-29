@@ -91,6 +91,10 @@
 
         <section class="produtos" aria-labelledby="titulo-produtos">
           <h2 id="titulo-produtos" class="titulo-secao">Produtos da barraca</h2>
+          <div class="busca-produtos" role="search">
+            <label class="visually-hidden" for="busca-produtos">Buscar produtos</label>
+            <input type="search" id="busca-produtos" class="form-control" placeholder="Buscar nesta barraca..." autocomplete="off">
+          </div>
           <p id="mensagem-produtos" class="texto" role="status" aria-live="polite"></p>
           <div id="lista-produtos" class="produtos-grid"></div>
         </section>

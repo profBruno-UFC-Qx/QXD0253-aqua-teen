@@ -1,5 +1,5 @@
 import { apiRequest, urlMidia } from './api.js';
-import { criarCardProduto } from './card-produto.js';
+import { criarCardProduto, filtrarProdutos } from './card-produto.js';
 import type { BancaPublica, Produto } from './types.js';
 import { obterElemento, obterMensagemErro } from './util.js';
 
@@ -9,6 +9,29 @@ interface BancaDetalhada extends BancaPublica {
 
 const mensagem = obterElemento<HTMLElement>('#mensagem-feirante');
 const conteudo = obterElemento<HTMLElement>('#conteudo-feirante');
+const lista = obterElemento<HTMLElement>('#lista-produtos');
+const mensagemProdutos = obterElemento<HTMLElement>('#mensagem-produtos');
+const busca = obterElemento<HTMLInputElement>('#busca-produtos');
+
+let produtosBarraca: Produto[] = [];
+
+function renderizarProdutosBarraca(): void {
+  const produtos = filtrarProdutos(produtosBarraca, busca.value);
+  lista.replaceChildren();
+  busca.hidden = produtosBarraca.length === 0;
+
+  if (produtos.length === 0) {
+    mensagemProdutos.textContent = produtosBarraca.length
+      ? 'Nenhum produto encontrado para a sua busca.'
+      : 'Esta barraca ainda não tem produtos disponíveis.';
+    return;
+  }
+
+  produtos.forEach((produto) => lista.appendChild(criarCardProduto(produto)));
+  mensagemProdutos.textContent = '';
+}
+
+busca.addEventListener('input', renderizarProdutosBarraca);
 
 async function carregarBarraca(): Promise<void> {
   const id = new URLSearchParams(window.location.search).get('id');
@@ -41,10 +64,9 @@ async function carregarBarraca(): Promise<void> {
     }
     obterElemento<HTMLElement>('#foto-barraca').hidden = false;
 
-    const lista = obterElemento<HTMLElement>('#lista-produtos');
-    for (const produto of banca.produtos) lista.appendChild(criarCardProduto(produto));
-    obterElemento<HTMLElement>('#mensagem-produtos').textContent = banca.produtos.length
-      ? '' : 'Esta barraca ainda não tem produtos disponíveis.';
+    produtosBarraca = banca.produtos;
+    renderizarProdutosBarraca();
+
     mensagem.textContent = '';
     conteudo.hidden = false;
   } catch (erro) {

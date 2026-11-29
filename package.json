@@ -1,13 +1,18 @@
 {
-  "name": "feira-digital",
+  "name": "help-me-alfredo",
+  "version": "1.0.0",
   "private": true,
-  "workspaces": ["frontend", "backend"],
+  "description": "Feira Digital de Baturité",
   "scripts": {
-    "dev": "npm run dev --workspace=frontend",
-    "dev:api": "npm run develop --workspace=backend",
-    "build": "npm run build --workspace=frontend && npm run build --workspace=backend",
-    "test": "npm run test --workspace=backend",
-    "lint": "npm run lint --workspace=frontend",
-    "typecheck": "npm run typecheck --workspace=frontend"
+    "setup:frontend": "npm --prefix \"Projeto final/src\" install",
+    "setup:backend": "npm --prefix \"Projeto final/backend\" install",
+    "setup": "npm run setup:frontend && npm run setup:backend",
+    "build": "npm run build:frontend && npm run build:backend",
+    "build:frontend": "npm --prefix \"Projeto final/src\" run build",
+    "build:backend": "npm --prefix \"Projeto final/backend\" run build",
+    "typecheck": "npm --prefix \"Projeto final/src\" run typecheck && npm --prefix \"Projeto final/backend\" run typecheck",
+    "compilar-css": "npm --prefix \"Projeto final/src\" run compilar-css",
+    "dev:frontend": "npm run build:frontend && cd \"Projeto final/src\" && python3 -m http.server 8000 --bind 127.0.0.1",
+    "dev:backend": "npm --prefix \"Projeto final/backend\" run develop"
   }
 }

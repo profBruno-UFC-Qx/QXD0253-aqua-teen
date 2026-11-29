@@ -1,0 +1,27 @@
+
+body {
+    background-color: #f8fafc;
+    color: #334155;
+}
+
+
+.apresentacao h1 {
+    font-family: "Inter", sans-serif;
+    font-size: 3rem;
+    color: #002680;
+}
+
+.apresentacao .chamada {
+    color: #1d479d;
+}
+
+.botao-enviar {
+    background-color: #1D479D;
+    border-color: #1D479D;
+    color: white;
+}
+.botao-enviar:hover {
+    background-color: #002680;
+    border-color: #002680;
+    color: white;
+}

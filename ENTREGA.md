@@ -12,8 +12,9 @@ Contas de demonstração já presentes no banco local (`Projeto final/backend/.t
 | --- | --- | --- |
 | Consumidor | consumidor@gmail.com | 123456789 |
 | Feirante | feirante@gmail.com | 123456789 |
+| Administrador (painel Strapi) | lu@gmail.com | 123456789Ez |
 
-O administrador do painel Strapi (`/admin`) é criado na primeira execução. Também é possível cadastrar consumidor e feirante pela tela de cadastro.
+O administrador do painel Strapi (`/admin`) também é criado na primeira execução. Além das contas acima, é possível cadastrar consumidor e feirante pela tela de cadastro.
 
 ## :robot: Uso de ferramentas de Inteligência Artificial
 

@@ -26,6 +26,57 @@ Plataforma web para divulgação e comercialização de produtos de feirantes e 
 - `tsc` (compilador TypeScript)
 - `sass` (compilação de SCSS para CSS)
 
+## ▶️ Subir e desligar o ambiente (comandos rápidos)
+
+Na raiz do repositório existem dois scripts que sobem e desligam **tudo** (backend Strapi + frontend + banco SQLite) de uma vez:
+
+```bash
+./feira-digital-up        # sobe tudo (backend + frontend + banco)
+./feira-digital-down      # desliga tudo
+```
+
+Instalados também como comando global (funciona de qualquer pasta):
+
+```bash
+feira-digital-up          # sobe tudo
+feira-digital-down        # desliga tudo
+```
+
+### Opções
+
+| Comando | O que faz |
+| --- | --- |
+| `feira-digital-up` | Pré-checagem, sobe o backend (Strapi na 1337), compila o TypeScript e sobe o frontend (8000) |
+| `feira-digital-down` | Encerra os dois processos, libera as portas. **O banco nunca é apagado** |
+| `feira-digital-up --status` | Mostra o que está rodando (e o tamanho do banco) |
+| `feira-digital-down --status` | Idem, sem desligar |
+| `feira-digital-up --logs` | Acompanha os logs dos dois serviços (Ctrl+C sai) |
+| `feira-digital-down --logs` | Mostra as últimas linhas dos logs |
+
+### Endereços depois de subir
+
+| Serviço | URL |
+| --- | --- |
+| Site | http://127.0.0.1:8000/html/inicio.html |
+| Strapi admin | http://localhost:1337/admin |
+| API REST | http://localhost:1337/api |
+
+### Contas de demonstração
+
+| Perfil | E-mail | Senha |
+| --- | --- | --- |
+| Consumidor | consumidor@gmail.com | 123456789 |
+| Feirante | feirante@gmail.com | 123456789 |
+| Administrador (Strapi) | lu@gmail.com | 123456789Ez |
+
+### Detalhes técnicos
+
+- **Banco:** SQLite em `Projeto final/backend/.tmp/data.db` — não precisa de servidor de banco separado.
+- **Logs e PID files:** em `.run/` (ignorado pelo git).
+- **Portas:** 1337 (backend) e 8000 (frontend). Para mudar, use `BACKEND_PORT=xxxx FRONTEND_PORT=yyyy ./feira-digital-up`.
+- **Sem rebuild:** `SKIP_BUILD=1 ./feira-digital-up` pula a compilação do TypeScript (mais rápido).
+- **Fallback:** se a rede cair durante a apresentação, o ambiente local funciona igual — é o mesmo plano B usado quando o risco de hospedagem (R3) se materializou.
+
 ## Pré-requisitos
 
 - Node.js **22** (o backend exige `>= 22.0.0`)

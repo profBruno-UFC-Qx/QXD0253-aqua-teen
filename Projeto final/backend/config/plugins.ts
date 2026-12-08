@@ -23,13 +23,21 @@ const deniedTypes = [
   'application/x-mach-binary',
 ];
 
-const plugins: Core.Config.Shared.ConfigFunction<Core.Config.Plugin> = () => ({
+const plugins: Core.Config.Shared.ConfigFunction<Core.Config.Plugin> = ({ env }) => ({
   'users-permissions': {
     config: {
       jwtManagement: 'refresh',
       register: { allowedFields: ['fullName', 'whatsapp', 'accountType'] },
       sessions: {
         httpOnly: true,
+        // O cookie de refresh do Strapi é marcado como "secure" por padrão em
+        // produção. Quando a API roda atrás de um proxy interno (nginx/Caddy
+        // em HTTP), o Strapi enxerga a conexão como não criptografada e o
+        // cookie não pode ser enviado. Definimos o comportamento por ambiente.
+        cookie: {
+          secure: env.bool('COOKIE_SECURE', false),
+          sameSite: env('COOKIE_SAME_SITE', 'lax'),
+        },
       },
     },
   },

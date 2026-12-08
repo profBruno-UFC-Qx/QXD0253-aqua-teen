@@ -1,6 +1,5 @@
 import type { OpcoesRequisicao, RespostaErroApi } from './types.js';
-
-const API_URL = 'http://localhost:1337/api';
+import { API_URL } from './config.js';
 
 const rotasPublicas = ['/auth/local', '/cadastro', '/catalogo-feirantes', '/catalogo-produtos'];
 

@@ -16,6 +16,17 @@ Contas de demonstração já presentes no banco local (`Projeto final/backend/.t
 
 O administrador do painel Strapi (`/admin`) também é criado na primeira execução. Além das contas acima, é possível cadastrar consumidor e feirante pela tela de cadastro.
 
+## :rocket: Comandos rápidos para subir o projeto
+
+```bash
+./feira-digital-up      # sobe backend (Strapi 1337) + frontend (8000) + banco SQLite
+./feira-digital-down    # desliga tudo (o banco é preservado)
+feira-digital-up --status   # ver o que está rodando
+feira-digital-up --logs     # acompanhar os logs
+```
+
+Depois de subir: site em `http://127.0.0.1:8000/html/inicio.html`, painel Strapi em `http://localhost:1337/admin`.
+
 ## :robot: Uso de ferramentas de Inteligência Artificial
 
 Utilizamos o ChatGPT Astra 6.1 e o Gemini Flash 3.8 para tirar dúvidas, obter exemplos, ajudar na depuração de erros e apoiar a implementação de partes do site. A ideia, a organização inicial e as decisões do projeto foram da equipe, que escreveu o código, adaptou as sugestões e testou os fluxos em conjunto.

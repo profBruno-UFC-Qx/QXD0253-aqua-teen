@@ -9,6 +9,7 @@
     "setup": "npm run setup:frontend && npm run setup:backend",
     "build": "npm run build:frontend && npm run build:backend",
     "build:frontend": "npm --prefix \"Projeto final/src\" run build",
+    "build:producao": "npm --prefix \"Projeto final/src\" run build:producao",
     "build:backend": "npm --prefix \"Projeto final/backend\" run build",
     "typecheck": "npm --prefix \"Projeto final/src\" run typecheck && npm --prefix \"Projeto final/backend\" run typecheck",
     "compilar-css": "npm --prefix \"Projeto final/src\" run compilar-css",

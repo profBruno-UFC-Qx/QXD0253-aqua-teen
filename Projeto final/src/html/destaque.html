@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos | Feira Digital de Baturité</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/destaque.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+    
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-feira">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="inicio.html">
+            <img
+              class="marca-feira"
+              src="../img/logotipo.jpg"
+              alt="Feira Digital de Baturité"
+              width="180"
+              height="70"
+            />
+          </a>
+
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#menu-principal"
+            aria-controls="menu-principal"
+            aria-expanded="false"
+            aria-label="Menu de navegação"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="menu-principal">
+            <ul class="navbar-nav me-auto align-items-lg-center">
+              <li class="nav-item">
+                <a class="nav-link" href="inicio.html">Início</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="destaque.html">Produtos</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="feirantes.html">Feirantes</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="sobre.html">Sobre</a>
+              </li>
+            </ul>
+
+            <ul class="navbar-nav align-items-lg-center">
+              <li class="nav-item">
+                <a class="nav-link" href="login.html">Entrar</a>
+              </li>
+              <li class="nav-item">
+                <a class="btn btn-success" href="cadastro.html">Criar conta</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+    </header>
+
+    <main id="conteudo" class="flex-grow-1">
+        <section class="apresentacao px-3">
+            <p class="chamada">PRODUTOS DA FEIRA LIVRE DE BATURITÉ</p>
+            <h1 class="titulo-pagina display-5 fw-bold">Produtos</h1>
+            <p class="texto">
+                Conheça o que chega da nossa serra e faça seu pedido diretamente
+                com quem produz.
+            </p>
+        </section>
+
+        <section class="produtos">
+            <h2 class="titulo-secao h2">Produtos disponíveis</h2>
+
+            <div class="busca-produtos" role="search">
+                <label class="visually-hidden" for="busca-produtos">Buscar produtos</label>
+                <input type="search" id="busca-produtos" class="form-control" placeholder="Buscar por produto ou banca..." autocomplete="off">
+            </div>
+
+            <p id="mensagem-produtos" class="texto" role="status" aria-live="polite">Carregando produtos da feira...</p>
+            <div class="produtos-grid" id="lista-produtos"></div>
+        </section>
+    </main>
+
+
+    
+    <footer class="py-4 footer-feira">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 col-md-4">
+            <img
+              src="../img/logotipo.jpg"
+              alt="Feira Digital de Baturité"
+              class="marca-footer"
+              width="170"
+            />
+            <p>Produtos locais, relações mais próximas.</p>
+          </div>
+          <div class="col-12 col-md-4">
+            <h5>Links relevantes</h5>
+            <ul class="list-unstyled footer-links mb-0">
+              <li><a class="link-light" href="inicio.html">Início</a></li>
+              <li><a class="link-light" href="destaque.html">Produtos</a></li>
+              <li><a class="link-light" href="feirantes.html">Feirantes</a></li>
+              <li><a class="link-light" href="pedidos.html">Pedidos</a></li>
+              <li><a class="link-light" href="sobre.html">Sobre</a></li>
+            </ul>
+          </div>
+          <div class="col-12 col-md-4 footer-localizacao">
+            <h5>Onde acontece a feira</h5>
+            <address class="mb-2">Praça de Santa Luzia, Centro, Baturité - CE</address>
+            <a class="link-light" href="https://www.google.com/maps/search/?api=1&amp;query=Pra%C3%A7a+de+Santa+Luzia%2C+Centro%2C+Baturit%C3%A9%2C+CE" target="_blank" rel="noopener noreferrer">Abrir no mapa</a>
+            <p class="small mt-3 mb-0">Feira livre aos sábados. Para falar com um feirante, acesse a página da banca.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="../vendor/bootstrap.bundle.min.js"></script>
+    <script type="module" src="../js/catalogo-produtos.js"></script>
+    <script type="module" src="../js/nav-conta.js"></script>
+</body>
+</html>

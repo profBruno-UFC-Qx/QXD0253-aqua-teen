@@ -1,0 +1,30 @@
+$primary: #1D479D;
+$success: #088344;
+$body-color: #334155;
+
+@import "../node_modules/bootstrap/scss/bootstrap";
+
+@import "navbar";
+@import "footer";
+
+.titulo-pagina,
+.titulo-secao {
+  color: #002680;
+}
+
+.chamada {
+  color: #1d479d;
+}
+
+.fundo-suave {
+  background-color: #f0f4fa;
+}
+
+.pedidos a {
+  background-color: #088344;
+  color: #ffffff;
+  &:hover {
+    background-color: #066836;
+    color: #ffffff;
+  }
+}

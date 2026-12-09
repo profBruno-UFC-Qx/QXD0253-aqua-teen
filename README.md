@@ -1,255 +1,173 @@
 # Feira Digital de Baturité
 
-> Plataforma para divulgar a Feira Livre de Baturité, aproximar feirantes e consumidores e organizar pedidos para retirada e pagamento combinados diretamente com cada banca.
-
-## Visão geral
-
-A Feira Digital leva a experiência da feira para a web: consumidores encontram produtos e fazem pedidos; feirantes mantêm sua banca, catálogo, fotos e atendimento organizados. A aplicação também apresenta a história, a localização da feira e pontos turísticos de Baturité para visitantes.
-
-## Recursos
-
-| Área | Recursos |
-| --- | --- |
-| Catálogo público | Busca, filtros por categoria e preço, detalhes, fotos e estoque. |
-| Consumidor | Cadastro, perfil com foto e progresso, carrinho e histórico de pedidos. |
-| Feirante | Perfil comercial, WhatsApp, produtos, fotos, categorias e pedidos recebidos. |
-| Pedidos | Validação de estoque/preço no servidor, baixa de estoque e abertura de conversa no WhatsApp. |
-| Baturité | Localização da feira, história da cidade e guia de pontos turísticos. |
-| Administração | Gestão global pelo painel nativo do Strapi. |
+Plataforma web para divulgação e comercialização de produtos de feirantes e pequenos produtores locais de Baturité (CE). Permite o cadastro e gerenciamento de produtos, consulta de um catálogo público e realização/gerenciamento de pedidos, aproximando comerciantes e consumidores.
 
 ## Tecnologias
 
-- Frontend: React, TypeScript, Vite, React Router e Lucide.
-- Backend: Strapi 5.30.1, Users & Permissions e Upload.
-- Banco de desenvolvimento: SQLite com `better-sqlite3`.
-- Comunicação: API REST do Strapi.
-- Arquivos: mídia local em `backend/public/uploads`.
+**Backend**
 
-## Estrutura
+- Node.js (>= 22)
+- [Strapi 5](https://strapi.io) (framework de API headless)
+- TypeScript
+- Plugin Users & Permissions (autenticação, papéis e permissões)
+- Plugin Upload (imagens de produtos e da banca)
+- SQLite (banco local via `better-sqlite3`)
 
-```text
-.
-├── frontend/                  # React/Vite
-│   ├── src/main.tsx            # Páginas e componentes
-│   ├── src/api.ts              # Camada da API REST
-│   └── src/styles.css          # Interface responsiva
-├── backend/                   # Strapi 5
-│   └── src/api/               # Content-types, rotas e regras
-└── package.json               # Workspaces e comandos
+**Frontend**
+
+- HTML5, CSS3/SCSS (Sass)
+- TypeScript
+- [Bootstrap 5](https://getbootstrap.com)
+- JavaScript (ES Modules), sem framework de SPA
+
+**Ferramentas**
+
+- npm scripts
+- `tsc` (compilador TypeScript)
+- `sass` (compilação de SCSS para CSS)
+
+## ▶️ Subir e desligar o ambiente (comandos rápidos)
+
+Na raiz do repositório existem dois scripts que sobem e desligam **tudo** (backend Strapi + frontend + banco SQLite) de uma vez:
+
+```bash
+./feira-digital-up        # sobe tudo (backend + frontend + banco)
+./feira-digital-down      # desliga tudo
 ```
+
+Instalados também como comando global (funciona de qualquer pasta):
+
+```bash
+feira-digital-up          # sobe tudo
+feira-digital-down        # desliga tudo
+```
+
+### Opções
+
+| Comando | O que faz |
+| --- | --- |
+| `feira-digital-up` | Pré-checagem, sobe o backend (Strapi na 1337), compila o TypeScript e sobe o frontend (8000) |
+| `feira-digital-down` | Encerra os dois processos, libera as portas. **O banco nunca é apagado** |
+| `feira-digital-up --status` | Mostra o que está rodando (e o tamanho do banco) |
+| `feira-digital-down --status` | Idem, sem desligar |
+| `feira-digital-up --logs` | Acompanha os logs dos dois serviços (Ctrl+C sai) |
+| `feira-digital-down --logs` | Mostra as últimas linhas dos logs |
+
+### Endereços depois de subir
+
+| Serviço | URL |
+| --- | --- |
+| Site | http://127.0.0.1:8000/html/inicio.html |
+| Strapi admin | http://localhost:1337/admin |
+| API REST | http://localhost:1337/api |
+
+### Contas de demonstração
+
+| Perfil | E-mail | Senha |
+| --- | --- | --- |
+| Consumidor | consumidor@gmail.com | 123456789 |
+| Feirante | feirante@gmail.com | 123456789 |
+| Administrador (Strapi) | lu@gmail.com | 123456789Ez |
+
+### Detalhes técnicos
+
+- **Banco:** SQLite em `Projeto final/backend/.tmp/data.db` — não precisa de servidor de banco separado.
+- **Logs e PID files:** em `.run/` (ignorado pelo git).
+- **Portas:** 1337 (backend) e 8000 (frontend). Para mudar, use `BACKEND_PORT=xxxx FRONTEND_PORT=yyyy ./feira-digital-up`.
+- **Sem rebuild:** `SKIP_BUILD=1 ./feira-digital-up` pula a compilação do TypeScript (mais rápido).
+- **Fallback:** se a rede cair durante a apresentação, o ambiente local funciona igual — é o mesmo plano B usado quando o risco de hospedagem (R3) se materializou.
 
 ## Pré-requisitos
 
-- Node.js 20 ou 22.
-- npm 9 ou superior.
-- Duas janelas de terminal.
+- Node.js **22** (o backend exige `>= 22.0.0`)
+- npm 9+
 
-```bash
-node --version
-npm --version
-```
+## Como executar
 
-> Use o frontend em `http://localhost:5173`. A porta `5174` não é a porta pública do Vite e pode retornar erro 426.
+Execute os comandos a partir da raiz do repositório.
 
-## Instalação
+1. Instale as dependências do frontend e do backend:
 
-Na raiz do projeto:
+   ```bash
+   npm run setup
+   ```
 
-```bash
-npm install
-cp backend/.env.example backend/.env
-cp frontend/.env.example frontend/.env
-```
+2. Configure o backend. Copie `Projeto final/backend/.env.example` para `Projeto final/backend/.env` e substitua os segredos por valores aleatórios locais. Para gerar cada valor:
 
-Em `backend/.env`, substitua os valores demonstrativos por segredos locais. Para gerar uma chave:
+   ```bash
+   node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+   ```
 
-```bash
-openssl rand -base64 32
-```
+   Em `APP_KEYS`, use dois valores separados por vírgula. Mantenha `HOST=0.0.0.0` e `PORT=1337`.
 
-Use quatro valores separados por vírgula em `APP_KEYS`. Nunca envie `backend/.env` ao repositório.
+3. Inicie o backend em um terminal:
 
-O arquivo `frontend/.env` deve conter:
+   ```bash
+   npm run dev:backend
+   ```
 
-```env
-VITE_STRAPI_URL=http://localhost:1337
-```
+4. Em outro terminal, inicie o frontend (compila o TypeScript antes de servir):
 
-## Como rodar
+   ```bash
+   npm run dev:frontend
+   ```
 
-### 1. Backend Strapi
+5. Acesse o site em <http://127.0.0.1:8000/html/inicio.html> e o painel administrativo do Strapi em <http://localhost:1337/admin>.
 
-No primeiro terminal:
+> O frontend é um site estático servido por `python3 -m http.server` (somente servidor de arquivos; não há código Python no projeto). Em produção, basta hospedar a pasta `Projeto final/src` em qualquer servidor estático (Nginx, Vercel, etc.).
 
-```bash
-npm run dev:api
-```
+## Tipos de usuário e permissões
 
-Espere a mensagem `Strapi started successfully`. No primeiro acesso, crie o administrador em:
-
-```text
-http://localhost:1337/admin
-```
-
-Essa conta administrativa é diferente de uma conta de consumidor ou feirante criada no site.
-
-### 2. Frontend
-
-No segundo terminal:
-
-```bash
-npm run dev
-```
-
-Abra:
-
-```text
-http://localhost:5173
-```
-
-## Como criar usuários
-
-### Consumidor
-
-1. Clique em **Criar conta**.
-2. Selecione **Consumidor**.
-3. Informe nome, e-mail e senha.
-4. Após entrar, abra **Perfil** para incluir cidade e foto.
-5. Navegue em **Produtos**, adicione itens e confirme o pedido.
-
-Conta de demonstração já criada no banco local:
-
-```text
-E-mail: consumidor.teste@feiradigital.local
-Senha: Consumidor123
-```
-
-### Feirante ou produtor
-
-1. Clique em **Criar conta**.
-2. Selecione **Feirante / produtor**.
-3. Informe nome, nome comercial, cidade e WhatsApp com DDD.
-4. Abra **Perfil** e complete foto e dados da banca.
-5. Acesse **Minha área** → **Novo produto**.
-6. Escolha categoria, preço, unidade, quantidade e até cinco fotos.
-7. Clique em **Salvar e publicar**.
-
-O WhatsApp é obrigatório para novos feirantes porque é usado após a confirmação do pedido. Ele não aparece no catálogo público.
-
-## Como funciona o pedido
-
-```text
-Consumidor escolhe um produto
-        ↓
-Adiciona ao carrinho
-        ↓
-Confirma o pedido
-        ↓
-Backend valida preço, estoque e proprietário
-        ↓
-Pedido é persistido e estoque diminui
-        ↓
-WhatsApp do feirante abre com código, itens e total
-        ↓
-Feirante aceita, prepara e conclui o atendimento
-```
-
-Regras de negócio:
-
-- Um pedido contém itens de apenas um feirante por vez.
-- Preço e total são calculados no backend.
-- O estoque baixa na confirmação do pedido, não na conclusão.
-- Ao atingir zero, o produto deixa de estar disponível.
-- Não existe pagamento online: retirada e pagamento são combinados pelo WhatsApp.
-
-## Categorias iniciais
-
-O Strapi cria automaticamente estas categorias:
-
-- Frutas e hortaliças
-- Roupas e acessórios
-- Alimentos preparados
-- Bebidas
-- Artesanato
-
-O administrador pode criar mais categorias no painel Strapi.
-
-## Perfil e fotos
-
-O atalho **Perfil** fica no cabeçalho para usuários autenticados.
-
-- Consumidor: nome, cidade e foto.
-- Feirante: dados pessoais, foto, nome da banca, descrição, cidade comercial e WhatsApp.
-- A barra de progresso mostra o quanto do perfil foi preenchido.
-- As fotos são armazenadas pelo Upload do Strapi; não ficam apenas no navegador.
-
-## Área administrativa
-
-Use `http://localhost:1337/admin` para moderar feirantes e produtos, criar categorias, consultar usuários/pedidos e gerenciar mídias.
-
-Não crie administradores pelo formulário público da Feira Digital.
-
-## Segurança
-
-- Catálogo, categorias e feirantes publicados são públicos.
-- Escritas de produtos, perfis e pedidos exigem autenticação.
-- O backend valida propriedade de produtos e pedidos.
-- Consumidores consultam somente os próprios pedidos.
-- Preço, estoque e transições de status são validados no servidor.
-- O WhatsApp não entra nas respostas públicas do catálogo.
-
-## Comandos úteis
-
-| Comando | Finalidade |
+| Papel | O que pode fazer |
 | --- | --- |
-| `npm run dev:api` | Inicia o Strapi em desenvolvimento. |
-| `npm run dev` | Inicia o frontend Vite. |
-| `npm run typecheck` | Verifica os tipos do frontend. |
-| `npm run lint` | Executa o lint do frontend. |
-| `npm run test` | Executa testes do backend. |
-| `npm run build` | Gera builds de produção. |
+| **Visitante (não autenticado)** | Ver o catálogo público, consultar produtos e feirantes, adicionar itens ao carrinho. |
+| **Consumidor** | Criar conta e entrar, pesquisar produtos, fazer pedidos, acompanhar/cancelar os próprios pedidos e editar o próprio perfil. |
+| **Feirante** | Criar conta e entrar, gerenciar perfil e foto da banca, cadastrar/editar/excluir produtos, gerenciar preço e disponibilidade, e gerenciar os pedidos recebidos (aceitar, concluir, cancelar). Também pode comprar de outras bancas. |
+| **Administrador** | Gerenciar usuários, feirantes, produtos e informações da plataforma pelo painel Strapi (`/admin`). |
 
-Após alterar schemas ou rotas do Strapi, pare e inicie novamente `npm run dev:api`.
+Os papéis `Consumidor` e `Feirante` e suas permissões são criados automaticamente na inicialização do backend (`Projeto final/backend/src/bootstrap/setup.ts`).
 
-## Solução de problemas
+## Estrutura do projeto
 
-### Página abre em 5174 com erro 426
-
-Use `http://localhost:5173`.
-
-### API retorna `403 Forbidden`
-
-Confira se o Strapi está em execução, saia e entre novamente. Para publicar produtos, a conta precisa ser de feirante.
-
-### Campo novo ou página de Perfil não aparece
-
-Reinicie o backend:
-
-```bash
-npm run dev:api
+```
+.
+├── Entrega.md                    # Documento de entrega da disciplina
+├── package.json                  # Scripts de orquestração (setup, dev, build)
+└── Projeto final/
+    ├── backend/                  # Aplicação Strapi 5 (API REST)
+    │   ├── src/api/              # Content-types e controladores (consumidor, feirante, produto, pedido, cadastro, perfil)
+    │   ├── src/bootstrap/        # Criação automática de papéis/permissões
+    │   ├── config/               # Configurações (banco, plugins, middlewares, servidor)
+    │   └── .tmp/data.db          # Banco SQLite local
+    └── src/                      # Frontend estático
+        ├── html/                 # Páginas
+        ├── ts/                   # Código TypeScript (compilado para js/)
+        ├── js/                   # Saída compilada
+        ├── scss/                 # Estilos fonte
+        ├── css/                  # CSS compilado
+        └── img/                  # Imagens
 ```
 
-### Frontend não atualiza
+## Scripts disponíveis
 
-Use `Ctrl + Shift + R`. Se necessário, inicie novamente:
+| Comando | Descrição |
+| --- | --- |
+| `npm run setup` | Instala as dependências do frontend e do backend |
+| `npm run dev:backend` | Inicia o Strapi em modo de desenvolvimento |
+| `npm run dev:frontend` | Compila o TypeScript e serve o frontend em `:8000` |
+| `npm run build` | Compila frontend e backend |
+| `npm run typecheck` | Verifica os tipos do frontend e do backend |
+| `npm run compilar-css` | Recompila o SCSS para CSS |
 
-```bash
-npm run dev
-```
+## Testes de demonstração
 
-### Porta 5173 ocupada
+Não há credenciais fixas ou segredos versionados. Abra **Criar conta** e cadastre os perfis desejados:
 
-Provavelmente já existe um Vite rodando. Reutilize a aba já aberta em vez de iniciar outro processo.
+| Tipo de conta | E-mail de exemplo | Senha de exemplo |
+| --- | --- | --- |
+| Consumidor | `consumidor@gmail.com` | `123456789` |
+| Feirante | `feirante@gmail.com` | `123456789` |
 
-## Limitações conhecidas
-
-- Não há gateway de pagamento.
-- O WhatsApp abre a conversa preenchida, mas o envio depende da confirmação da pessoa no WhatsApp.
-- Administração global ocorre no painel nativo do Strapi.
-- SQLite é indicado para desenvolvimento e demonstração; para produção, use um banco e armazenamento de mídia adequados.
-
-## Equipe
-
-- Alfredo Borges do Nascimento Neto — Redes de Computadores.
-- Francisco Lucas Gomes Almeida — Engenharia de Software.
-- Ryan Lopes Braga Brito — Engenharia de Software.
+- Entre como **consumidor** para adicionar produtos ao carrinho e acompanhar uma compra.
+- Entre como **feirante** para gerenciar produtos, consultar pedidos recebidos ou comprar de outra barraca.
+- O administrador do Strapi é criado na primeira execução em `/admin`.
